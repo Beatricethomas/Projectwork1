@@ -1,59 +1,99 @@
-## Title of the Project
-Small description about the project like one below
-The integration of a chatbot within a hostel booking system, aimed at streamlining the reservation process for students and improving the overall user experience.
+# Improving Multi-Sensor IoT Fault Analysis Through Fault-Aware Feature Engineering
+
+Fault-aware feature engineering for anomaly classification on multi-sensor IoT data, evaluated with Random Forest and XGBoost under experiment-wise validation on the Skoltech Anomaly Benchmark (SKAB).
 
 ## About
-<!--Detailed Description about the project-->
-Tailored Chatbot for Hostel Booking System is a project designed to integrate a chatbot that leverages advanced natural language processing techniques to understand and respond to user queries to the hostel booking system. Traditional hostel booking processes are often time-consuming and involve manual searches and extensive communication with hostel staff. This project seeks to overcome these challenges by creating an easy-to-use chatbot interface that assists students in addressing inquiries.
+
+**Improving Multi-Sensor IoT Fault Analysis Through Fault-Aware Feature Engineering** is a project that studies how the choice of input features affects fault and anomaly classification in multi-sensor IoT systems. A sensor can keep reporting plausible values while it drifts, sticks, becomes noisy, or stops agreeing with related sensors, so a single raw reading is often not enough. This project builds temporal, statistical, individual fault-aware and cross-sensor features from earlier observations only, expanding 8 raw sensor channels to 110 features. It compares Random Forest and XGBoost on six cumulative feature configurations (A1–A6), using ten GroupShuffleSplit partitions so that no experiment appears in both training and test data. Paired Wilcoxon signed-rank tests with Holm adjustment check whether the differences are meaningful.
 
 ## Features
-<!--List the features of the project as shown below-->
-- Implements advance neural network method.
-- A framework based application for deployment purpose.
-- High scalability.
-- Less time complexity.
-- A specific scope of Chatbot response model, using json data format.
+
+* Leakage-safe temporal, statistical, fault-aware and cross-sensor features (all windows use past observations only).
+* Six-configuration ablation study (A1–A6) comparing 8 to 110 features.
+* Random Forest and XGBoost inside scikit-learn pipelines with median imputation.
+* Experiment-wise validation: 10 × GroupShuffleSplit (seeds 42–51, 25% test).
+* Metrics: accuracy, precision, recall, F1, macro F1 and ROC-AUC.
+* Holm-adjusted paired Wilcoxon tests for statistical significance.
+* Fully reproducible in a single Jupyter / Google Colab notebook.
+
+## Dataset
+
+* **Skoltech Anomaly Benchmark (SKAB)**: 37,459 observations, 34 experiments, 8 sensor channels
+* Sensors: Accelerometer1RMS, Accelerometer2RMS, Current, Pressure, Temperature, Thermocouple, Voltage, Volume Flow RateRMS
+* Target: binary anomaly label; `experiment_id` is used as the group for validation
 
 ## Requirements
-<!--List the requirements of the project as shown below-->
-* Operating System: Requires a 64-bit OS (Windows 10 or Ubuntu) for compatibility with deep learning frameworks.
-* Development Environment: Python 3.6 or later is necessary for coding the sign language detection system.
-* Deep Learning Frameworks: TensorFlow for model training, MediaPipe for hand gesture recognition.
-* Image Processing Libraries: OpenCV is essential for efficient image processing and real-time hand gesture recognition.
-* Version Control: Implementation of Git for collaborative development and effective code management.
-* IDE: Use of VSCode as the Integrated Development Environment for coding, debugging, and version control integration.
-* Additional Dependencies: Includes scikit-learn, TensorFlow (versions 2.4.1), TensorFlow GPU, OpenCV, and Mediapipe for deep learning tasks.
+
+* **Operating System:** Windows 10/11, Ubuntu or macOS (any system that runs Python)
+* **Language:** Python 3.8 or later
+* **Libraries:** pandas, NumPy, scikit-learn, XGBoost, SciPy, statsmodels, Matplotlib, Seaborn
+* **Environment:** Jupyter Notebook or Google Colab
+* **Version Control:** Git
+* **IDE (optional):** VS Code with the Jupyter extension
+
+Install the dependencies:
+
+```bash
+pip install pandas numpy scikit-learn xgboost scipy statsmodels matplotlib seaborn
+```
+
+## How to Run
+
+1. Clone the repository and place the SKAB data files as described in the first notebook cell.
+2. Open `MLMOD.ipynb` in Jupyter or Google Colab.
+3. Run all cells in order to build the features, run the ten-seed validation, the ablation study and the significance tests.
 
 ## System Architecture
-<!--Embed the system architecture diagram as shown below-->
 
-![Screenshot 2023-11-25 133637](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/a60c11f3-0a11-47fb-ac89-755d5f45c995)
+![alt text](architecture.png)
 
+Pipeline: SKAB data → pre-processing → feature engineering (temporal, statistical, fault-aware, cross-sensor) → feature sets A1–A6 → median imputer + Random Forest / XGBoost → experiment-wise validation → evaluation and significance tests.
 
 ## Output
 
-<!--Embed the Output picture at respective places as shown below as shown below-->
-#### Output1 - Name of the output
+**Output 1 – Ablation Study (mean F1 across A1–A6)**
 
-![Screenshot 2023-11-25 134037](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/8c2b6b5c-5ed2-4ec4-b18e-5b6625402c16)
+![alt text](image.png)
 
-#### Output2 - Name of the output
-![Screenshot 2023-11-25 134253](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/5e05c981-05ca-4aaa-aea2-d918dcf25cb7)
+**Output 2 – Repeated Validation (F1 by feature group)**
 
-Detection Accuracy: 96.7%
-Note: These metrics can be customized based on your actual performance evaluations.
+![alt text](image-1.png)
 
+**Output 3 – Final Model Comparison**
+
+![alt text](image-2.png)
+
+**Output 4 – Feature Importance (XGBoost, A3)**
+
+![alt text](image-3.png)
+
+**Best result (XGBoost, A6 Final Cross-Sensor, mean of 10 splits):**
+
+| Metric | Value |
+|---|---|
+| Accuracy | 0.8112 |
+| Precision | 0.8142 |
+| Recall | 0.5993 |
+| F1-score | 0.6800 ± 0.1444 |
+| ROC-AUC | 0.7946 |
+
+For comparison, XGBoost on raw features (A1) reaches a mean F1 of 0.6285, and Random Forest peaks at 0.6544 with raw + statistical features (A3).
 
 ## Results and Impact
-<!--Give the results and impact as shown below-->
-The Sign Language Detection System enhances accessibility for individuals with hearing and speech impairments, providing a valuable tool for inclusive communication. The project's integration of computer vision and deep learning showcases its potential for intuitive and interactive human-computer interaction.
 
-This project serves as a foundation for future developments in assistive technologies and contributes to creating a more inclusive and accessible digital environment.
+Engineered temporal, statistical and fault-aware features clearly improve experiment-wise anomaly classification over raw sensor values, and Holm-adjusted tests confirm the gain for both classifiers. XGBoost with the final cross-sensor set gave the highest mean F1 (0.6800), but its margin over raw + statistical features (0.6787) is very small and not statistically significant, so the extra value of the fault-aware group should be read with caution.
+
+The project supports careful feature engineering for reliable fault detection in IoT and industrial monitoring, which contributes to **SDG 9 (Industry, Innovation and Infrastructure)**, **SDG 11 (Sustainable Cities and Communities)** and **SDG 12 (Responsible Consumption and Production)**.
+
+**Limitations:** a single public benchmark with 34 experiment groups; overlapping test sets across seeds, so the statistical tests are exploratory; deployment latency, memory and energy were not measured.
 
 ## Articles published / References
-1. N. S. Gupta, S. K. Rout, S. Barik, R. R. Kalangi, and B. Swampa, “Enhancing Heart Disease Prediction Accuracy Through Hybrid Machine Learning Methods ”, EAI Endorsed Trans IoT, vol. 10, Mar. 2024.
-2. A. A. BIN ZAINUDDIN, “Enhancing IoT Security: A Synergy of Machine Learning, Artificial Intelligence, and Blockchain”, Data Science Insights, vol. 2, no. 1, Feb. 2024.
 
-
+1. T. Zhang, Q. Zhao, and Y. Nakamoto, “Faulty sensor data detection in wireless sensor networks using logistical regression,” in *Proc. IEEE ICDCSW*, 2017.
+2. K. Yadav, P. Gupta, and A. Verma, “Predictive analytics for fault detection in smart city street lights using machine learning,” *Smart Cities and Society*, vol. 4, no. 1, pp. 77–88, Jan. 2025.
+3. J. Shen, M. Morrison, H. Miao, and F. Gu, “Harnessing deep learning for fault detection in Industry 4.0: A multimodal approach,” in *Proc. IEEE CogMI*, 2024.
+4. R. Meena Prakash et al., “Industrial IoT architecture for equipment health monitoring and predictive fault detection using ML models,” in *Proc. IEEE ICAAIC*, 2025.
+5. J. Borah et al., “FedEI: Fault detection and ensemble iterative inference for low-cost air quality sensor data,” *IEEE Sensors J.*, 2026.
+6. S. Saha and U. Kar, “Signal-based position sensor fault diagnosis applied to PMSM drives for fault-tolerant operation in electric vehicles,” *World Electric Vehicle J.*, vol. 14, no. 5, Art. 123, May 2023.
 
 
