@@ -45,7 +45,7 @@ pip install pandas numpy scikit-learn xgboost scipy statsmodels matplotlib seabo
 
 ## System Architecture
 
-C:\Users\admin\Projectwork1\img\architecture.png
+<img src = "img/architecture.png"/>
 
 Pipeline: SKAB data → pre-processing → feature engineering (temporal, statistical, fault-aware, cross-sensor) → feature sets A1–A6 → median imputer + Random Forest / XGBoost → experiment-wise validation → evaluation and significance tests.
 
@@ -53,19 +53,19 @@ Pipeline: SKAB data → pre-processing → feature engineering (temporal, statis
 
 **Output 1 – Ablation Study (mean F1 across A1–A6)**
 
-C:\Users\admin\Projectwork1\img\output1.png
+<img src = "img/output1.png"/>
 
 **Output 2 – Repeated Validation (F1 by feature group)**
 
-C:\Users\admin\Projectwork1\img\output2.png
+<img src = "img/output2.png"/>
 
 **Output 3 – Final Model Comparison**
 
-C:\Users\admin\Projectwork1\img\output3.png
+<img src = "img/output3.png"/>
 
 **Output 4 – Feature Importance (XGBoost, A3)**
 
-C:\Users\admin\Projectwork1\img\output4.png
+<img src = "img/output4.png"/>
 
 **Best result (XGBoost, A6 Final Cross-Sensor, mean of 10 splits):**
 
